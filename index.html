@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculador de Coordenadas | GCPRD - Geomatics & Cadastral Solutions</title>
+    <meta name="description" content="Herramienta profesional para conversión de coordenadas UTM, decimales y angulares. República Dominicana.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <div class="logo">
+                    <div class="logo-icon"></div>
+                    <span>GCPRD</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                <li><a href="#calculador" class="nav-link">Calculador</a></li>
+                <li><a href="#caracteristicas" class="nav-link">Características</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Calculador de Coordenadas</h1>
+            <p>Conversión profesional de coordenadas UTM, decimales y angulares para la República Dominicana</p>
+            <a href="#calculador" class="btn btn-primary">Usar Calculador</a>
+        </div>
+        <div class="hero-shape"></div>
+    </section>
+
+    <!-- Sección del Calculador -->
+    <section id="calculador" class="calculator-section">
+        <div class="container">
+            <h2>Calculador de Coordenadas</h2>
+            <p class="section-subtitle">Convierte entre diferentes formatos de coordenadas fácilmente</p>
+            
+            <div class="calculator-wrapper">
+                <div class="calculator-main">
+                    <!-- Selector de conversión -->
+                    <div class="form-group">
+                        <label for="conversionType">Tipo de conversión</label>
+                        <select id="conversionType" class="form-control">
+                            <option value="utm-to-decimal">UTM → Coordenadas Decimales</option>
+                            <option value="decimal-to-utm">Coordenadas Decimales → UTM</option>
+                            <option value="utm-to-dms">UTM → Grados/Minutos/Segundos</option>
+                            <option value="dms-to-utm">Grados/Minutos/Segundos → UTM</option>
+                        </select>
+                    </div>
+
+                    <!-- Campos de entrada -->
+                    <div id="inputFields" class="input-fields">
+                        <!-- UTM Fields -->
+                        <div id="utmFields" class="field-group" style="display: none;">
+                            <div class="form-group">
+                                <label for="utmZone">Zona UTM</label>
+                                <input type="number" id="utmZone" class="form-control" placeholder="19" min="1" max="60" value="19">
+                            </div>
+                            <div class="form-group">
+                                <label for="easting">Easting (Este) [m]</label>
+                                <input type="number" id="easting" class="form-control" placeholder="0" step="0.01">
+                            </div>
+                            <div class="form-group">
+                                <label for="northing">Northing (Norte) [m]</label>
+                                <input type="number" id="northing" class="form-control" placeholder="0" step="0.01">
+                            </div>
+                        </div>
+
+                        <!-- Decimal Fields -->
+                        <div id="decimalFields" class="field-group" style="display: none;">
+                            <div class="form-group">
+                                <label for="latDecimal">Latitud (N)</label>
+                                <input type="number" id="latDecimal" class="form-control" placeholder="18.0000" step="0.0001">
+                            </div>
+                            <div class="form-group">
+                                <label for="lonDecimal">Longitud (W)</label>
+                                <input type="number" id="lonDecimal" class="form-control" placeholder="-72.0000" step="0.0001">
+                            </div>
+                        </div>
+
+                        <!-- DMS Fields -->
+                        <div id="dmsFields" class="field-group" style="display: none;">
+                            <div class="dms-group">
+                                <label>Latitud N</label>
+                                <div class="dms-inputs">
+                                    <div class="dms-input">
+                                        <input type="number" id="latDeg" placeholder="18" min="0" max="90">
+                                        <span class="dms-unit">°</span>
+                                    </div>
+                                    <div class="dms-input">
+                                        <input type="number" id="latMin" placeholder="00" min="0" max="59" step="0.01">
+                                        <span class="dms-unit">'</span>
+                                    </div>
+                                    <div class="dms-input">
+                                        <input type="number" id="latSec" placeholder="00.00" min="0" max="59.999" step="0.01">
+                                        <span class="dms-unit">"</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="dms-group">
+                                <label>Longitud W</label>
+                                <div class="dms-inputs">
+                                    <div class="dms-input">
+                                        <input type="number" id="lonDeg" placeholder="72" min="0" max="180">
+                                        <span class="dms-unit">°</span>
+                                    </div>
+                                    <div class="dms-input">
+                                        <input type="number" id="lonMin" placeholder="00" min="0" max="59" step="0.01">
+                                        <span class="dms-unit">'</span>
+                                    </div>
+                                    <div class="dms-input">
+                                        <input type="number" id="lonSec" placeholder="00.00" min="0" max="59.999" step="0.01">
+                                        <span class="dms-unit">"</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de acción -->
+                    <div class="button-group">
+                        <button id="calcBtn" class="btn btn-primary">Calcular</button>
+                        <button id="resetBtn" class="btn btn-secondary">Restablecer</button>
+                    </div>
+
+                    <!-- Mensaje de error -->
+                    <div id="error" class="error-message" style="display: none;"></div>
+                </div>
+
+                <!-- Panel de resultados -->
+                <div class="results-panel">
+                    <div id="results" style="display: none;">
+                        <h3>Resultados</h3>
+                        <div class="results-grid">
+                            <div class="result-card">
+                                <div class="result-label">UTM Zona</div>
+                                <div class="result-value" id="resultZone">-</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Easting</div>
+                                <div class="result-value" id="resultEasting">-</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Northing</div>
+                                <div class="result-value" id="resultNorthing">-</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Latitud (Dec)</div>
+                                <div class="result-value" id="resultLatDec">-</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Longitud (Dec)</div>
+                                <div class="result-value" id="resultLonDec">-</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Latitud DMS</div>
+                                <div class="result-value" id="resultLatDMS">-</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Longitud DMS</div>
+                                <div class="result-value" id="resultLonDMS">-</div>
+                            </div>
+                            <div class="result-card">
+                                <div class="result-label">Precisión</div>
+                                <div class="result-value" id="resultAccuracy">±0.01m</div>
+                            </div>
+                        </div>
+
+                        <!-- Acciones con resultados -->
+                        <div class="result-actions">
+                            <button id="downloadCSV" class="btn-action">
+                                <span class="icon">📥</span> CSV
+                            </button>
+                            <button id="downloadPDF" class="btn-action">
+                                <span class="icon">📄</span> PDF
+                            </button>
+                            <button id="showMap" class="btn-action">
+                                <span class="icon">🗺️</span> Mapa
+                            </button>
+                            <button id="copyResult" class="btn-action">
+                                <span class="icon">📋</span> Copiar
+                            </button>
+                        </div>
+                    </div>
+                    <div id="noResults" class="no-results">
+                        <div class="no-results-icon">📍</div>
+                        <p>Los resultados aparecerán aquí</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Historial -->
+            <div class="history-section">
+                <h3>Historial de Cálculos</h3>
+                <div class="history-controls">
+                    <button id="clearHistory" class="btn-small">Limpiar</button>
+                    <button id="exportHistory" class="btn-small">Exportar</button>
+                </div>
+                <div id="historyList" class="history-list">
+                    <p class="history-empty">Sin cálculos recientes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mapa Modal -->
+    <div id="mapModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <h3>Ubicación en Mapa</h3>
+            <div id="map" class="map-container"></div>
+            <div class="map-info">
+                <p id="mapCoords"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Características Section -->
+    <section id="caracteristicas" class="features">
+        <div class="container">
+            <h2>Características Principales</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h4>Conversión Rápida</h4>
+                    <p>Convierte entre UTM, coordenadas decimales y grados/minutos/segundos al instante</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>Historial Automático</h4>
+                    <p>Guarda automáticamente tus últimas conversiones en el navegador</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📥</div>
+                    <h4>Descarga de Datos</h4>
+                    <p>Exporta resultados a CSV, PDF o Excel para documentación profesional</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h4>Visualización en Mapa</h4>
+                    <p>Ve la ubicación exacta de tus coordenadas en un mapa interactivo</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h4>Totalmente Responsiva</h4>
+                    <p>Funciona perfectamente en móviles, tablets y computadoras de escritorio</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Privacidad Garantizada</h4>
+                    <p>Todos los cálculos se hacen en tu navegador, sin enviar datos a servidores</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto Section -->
+    <section id="contacto" class="contact">
+        <div class="container">
+            <h2>Contacto</h2>
+            <p class="section-subtitle">¿Tienes preguntas o necesitas asistencia?</p>
+            
+            <div class="contact-wrapper">
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="contactName">Nombre</label>
+                        <input type="text" id="contactName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactEmail">Email</label>
+                        <input type="email" id="contactEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactMessage">Mensaje</label>
+                        <textarea id="contactMessage" class="form-control" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Enviar Mensaje</button>
+                </form>
+
+                <div class="contact-info">
+                    <h4>GCPRD SRL</h4>
+                    <p><strong>Teléfono:</strong> +1 (829) 123-4567</p>
+                    <p><strong>Email:</strong> info@gcprd.com</p>
+                    <p><strong>Ubicación:</strong> Santo Domingo, República Dominicana</p>
+                    <p><strong>Servicios:</strong> Geomatics • Cadastral Surveys • UAV/LiDAR • Real Estate Appraisals</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 GCPRD SRL. Todos los derechos reservados.</p>
+            <p>Herramienta de conversión de coordenadas para profesionales de geomatics y topografía</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.1/proj4.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+    <script src="app.js"></script>
+</body>
+</html>
